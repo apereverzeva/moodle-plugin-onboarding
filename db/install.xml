@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/onboarding/db" VERSION="20261126" COMMENT="XMLDB file for Moodle local/onboarding"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_onboarding_step" COMMENT="Course to enrol cohort members into on a given day since account creation.">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Course to enrol the user into."/>
+        <FIELD NAME="dayoffset" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Day number since account creation (1 = creation day) on which a cohort member should be enrolled."/>
+        <FIELD NAME="emaildomain" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Optional user email domain this step applies to. Empty means all domains."/>
+        <FIELD NAME="cohortid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Required system cohort. Zero means unconfigured and no new enrolments are granted."/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseid" UNIQUE="false" FIELDS="courseid"/>
+        <INDEX NAME="dayoffset" UNIQUE="false" FIELDS="dayoffset"/>
+        <INDEX NAME="emaildomain" UNIQUE="false" FIELDS="emaildomain"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
